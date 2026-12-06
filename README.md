@@ -1,43 +1,42 @@
-## Quick Start
-​
-1. Clone/download game files and extract to a folder. 
-2. Open index.html and press Start button to start a round
-​
-## Features
-### Controls
-​
-* **Movement** - ArrowKeys ↑ → ↓ ← 
-* **Attack** - A key
-* **End Round** - Q key
-​
-### Game Console
-​
-Game console will display guides and instructions
-​
+# Shrooms
+
+A two-player, turn-based tile game that runs in the browser. Players take turns moving across a
+10 × 10 board, pick up weapons along the way and fight when they meet. It was written in 2018 with
+plain JavaScript, the HTML5 canvas and jQuery, without a framework or build step.
+
+## How to play
+
+1. Clone or download the repository.
+2. Open `index.html` in a browser and press **New Game**.
+
+The game console on the page explains each step as you play.
+
+| Key | Action |
+|---|---|
+| Arrow keys | Move |
+| `A` | Attack an adjacent enemy |
+| `Q` | End your turn |
+
 ## Rules
-For each turn, a player can move from one to three boxes (horizontally or vertically) before ending their turn (Q keyboard). If a player passes over a box containing a weapon, they leave their current weapon on site and replace it with the new one.
-​
-If player stands next to enemy, he can iniciate a battle using A key (only once per turn). There is a 50% change that player will miss when attacking.
-​
-When Defend Mode is ON, player receive 50% less damage. When Defend Mode is OFF, player receive full enemy weapon damage. Player Defend mode is reset automatically when enemy turn ends. Player Defend Mode turn OFF when player choose to attack enemy.
-​
-As soon as the life points of a player (initially 100) falls to 0, they lose. A message appears and the game is over.
-Quick Start
-Open index.html and press Start button to start a round
 
-Features
-Controls
-Movement - ArrowKeys ↑ → ↓ ←
-Attack - A key
-End Round - Q key
-Game Console
-Game console will display guides and instructions
+- On each turn a player moves one to three squares, horizontally or vertically, then ends the turn
+  with `Q`. Bushes, placed at random on every new board, block the way.
+- Walking over a weapon picks it up and drops the current one in its place. There are four, from
+  weakest to strongest: balloon, bat, ball and bomb.
+- Next to the enemy, a player can attack once per turn. Every attack has a 50% chance to miss.
+- A player who doesn't attack is defending: they take half damage until their next turn. Attacking
+  ends defend mode.
+- Both players start with 100 life points. The first to reach 0 loses.
 
-Rules
-For each turn, a player can move from one to three boxes (horizontally or vertically) before ending their turn (Q keyboard). If a player passes over a box containing a weapon, they leave their current weapon on site and replace it with the new one.
+## How it's built
 
-If player stands next to enemy, he can iniciate a battle using A key (only once per turn). There is a 50% change that player will miss when attacking.
+```text
+index.html         the page, the canvas and the game console
+game_logic.js      board generation, players, weapons, turns, movement and combat
+game_dom_gui.js    drawing the board on an 800 × 800 canvas and the console text
+style.css          layout and console styling
+assets/            board, bush, player and weapon images
+```
 
-When Defend Mode is ON, player receive 50% less damage. When Defend Mode is OFF, player receive full enemy weapon damage. Player Defend mode is reset automatically when enemy turn ends. Player Defend Mode turn OFF when player choose to attack enemy.
-
-As soon as the life points of a player (initially 100) falls to 0, they lose. A message appears and the game is over.
+The game logic uses constructor functions (`Board`, `Gun`, `Player`) and keeps the board as a grid
+that the canvas layer redraws after every move.
